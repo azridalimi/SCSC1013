@@ -197,6 +197,32 @@ footer img{width:34px}
  .km .cell{width:52px;height:52px}
  .wm small{display:none}
 }
+#totop{bottom:88px}
+#bot-b{position:fixed;right:16px;bottom:16px;z-index:30;height:56px;padding:0 20px 0 14px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:600 15px Lexend,sans-serif;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 10px 30px #2457C555}
+#bot-b svg{width:28px;height:28px}
+#bot-b[aria-expanded=true]{display:none}
+#bot{position:fixed;right:16px;bottom:16px;z-index:31;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100dvh - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px #16181D33;display:none;flex-direction:column;overflow:hidden;font-size:15px}
+#bot.open{display:flex}
+.bot-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--ink);color:#fff}
+.bot-h b{font-size:16px}.bot-h small{display:block;font-size:12px;color:#ffffffaa;font-weight:300}
+.bot-h button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:20px;cursor:pointer}
+#bot-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:92%;padding:10px 14px;border-radius:16px;line-height:1.55;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+.msg.ai h5{margin:0 0 4px;font-size:15px;color:var(--ac)}
+.msg.ai p{margin:0 0 6px}.msg.ai p:last-child{margin:0}
+.msg.ai table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0;font-size:14px}
+.msg.ai td,.msg.ai th{padding:3px 8px;border-bottom:1px solid var(--line);text-align:center}
+.msg.ai .go{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;padding:0 12px;border-radius:999px;border:1px solid var(--ac);color:var(--ac);background:#fff;font:600 13px Lexend,sans-serif;cursor:pointer}
+.msg.ai .hit{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.bot-sug{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;flex:none}.bot-sug button{flex:none;white-space:nowrap}
+.bot-sug button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:400 13px Lexend,sans-serif;cursor:pointer;color:var(--ink)}
+.bot-sug button:hover{border-color:var(--ac);color:var(--ac)}
+#bot-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#bot-q{flex:1;font:16px Lexend,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px}
+#bot-f button{width:46px;height:46px;border-radius:14px;border:0;background:var(--ac);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:600px){#bot{right:0;bottom:0;width:100vw;height:88dvh;border-radius:22px 22px 0 0}#bot-b span{display:none}#bot-b{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){#totop{transition:none}}
 </style>
 </head>
@@ -675,6 +701,13 @@ footer img{width:34px}
 </div></article></div>
 </main>
 <div id="pop" role="dialog" aria-live="polite"><button class="x" aria-label="Tutup">×</button><div id="pop-c"></div></div>
+<button id="bot-b" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="7" fill="#fff"/><path d="M10 24l-3 5 8-5z" fill="#fff"/><circle cx="12" cy="14.5" r="2.2" fill="#2457C5"/><circle cx="20" cy="14.5" r="2.2" fill="#2457C5"/></svg><span><span class="ms">Tanya jomstudytch</span><span class="en">Ask jomstudytch</span></span></button>
+<section id="bot" role="dialog" aria-label="jomstudytch assistant">
+<div class="bot-h"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#fff"/><rect x="17" y="2" width="13" height="13" rx="4" fill="#fff"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#fff"/><rect x="17" y="17" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/></svg><div><b>jomstudytch bot</b><small><span class="ms">Pembantu belajar SCSC1013</span><span class="en">SCSC1013 study helper</span></small></div><button id="bot-x" aria-label="Tutup / Close">×</button></div>
+<div id="bot-log" aria-live="polite"></div>
+<div class="bot-sug" id="bot-sug"></div>
+<form id="bot-f"><input id="bot-q" autocomplete="off" placeholder="Tanya apa-apa… / Ask anything…" aria-label="Question"><button aria-label="Hantar / Send">➤</button></form>
+</section>
 <button id="totop" aria-label="Ke atas / Back to top">↑</button>
 <footer><a href="https://inotechstudio.com/" target="_blank" rel="noopener"><img src="img/inotech.png" alt="Inotech Studio"></a>
 <div><b>jomstudytch</b> · <span class="ms">nota ulang kaji SCSC1013, disusun oleh Muhammad Azri bersama Inotech Studio.</span><span class="en">SCSC1013 revision notes, compiled by Muhammad Azri with Inotech Studio.</span></div>
@@ -904,7 +937,121 @@ function drawEQ(){const a=document.getElementById('eq-a').value,b=document.getEl
 ['eq-a','eq-b'].forEach(id=>document.getElementById(id).addEventListener('input',drawEQ));
 document.querySelectorAll('#eq-pre button').forEach(b=>b.onclick=()=>{document.getElementById('eq-a').value=b.dataset.a;document.getElementById('eq-b').value=b.dataset.b;drawEQ()});
 
-function rerender(){drawEQ();drawTree();drawTT();drawSOP();drawKM();drawCV();drawTW();if(kgroups.length)document.getElementById('km-solve').click();if(popK&&popAt)showPop(popK,popAt)}
+function rerender(){drawEQ();drawTree();drawTT();drawSOP();drawKM();drawCV();drawTW();if(kgroups.length)document.getElementById('km-solve').click();if(popK&&popAt)showPop(popK,popAt);if(window.__botLang)__botLang()}
+/* ---------- study bot (runs in the browser, no server) ---------- */
+{
+const log=document.getElementById('bot-log'),box=document.getElementById('bot'),btn=document.getElementById('bot-b'),q=document.getElementById('bot-q');
+const say=(h,me)=>{const d=document.createElement('div');d.className='msg '+(me?'me':'ai');d.innerHTML=h;log.append(d);log.scrollTop=log.scrollHeight;return d};
+const SUG=()=>[[T('Apa itu K-map?','What is a K-map?')],[T('Ringkaskan Σm(2,3,5,7)','Simplify Σm(2,3,5,7)')],[T('Σm(1,3,7) d(5)','Σm(1,3,7) d(5)')],["(AB)' = A'+B'"],[T('45 ke binary','45 to binary')],[T('-5 dalam 8 bit','-5 in 8 bits')],[T('Truth table A\'B+AC','Truth table A\'B+AC')],[T('Cara buat flip-flop counter','How to design a counter')]];
+function sugs(){document.getElementById('bot-sug').innerHTML=SUG().map(([s])=>`<button type="button">${esc(s)}</button>`).join('');document.querySelectorAll('#bot-sug button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+let greeted=false;
+function open(o){box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){if(!greeted){greeted=true;say(T(`<h5>Hai! Saya jomstudytch bot.</h5><p>Saya boleh:</p><p>• terangkan istilah (contoh: <b>apa itu De Morgan</b>)<br>• ringkaskan K-map: <b>Σm(2,3,5,7)</b>, tambah <b>d(…)</b> untuk don't care<br>• semak dua ungkapan: <b>A+AB = A</b><br>• bina truth table: <b>truth table A'B+AC</b><br>• tukar nombor: <b>45 ke hex</b>, <b>0x2D</b>, <b>binary 101101</b><br>• 2's complement: <b>-5 dalam 8 bit</b><br>• cari topik dalam nota</p>`,`<h5>Hi! I'm the jomstudytch bot.</h5><p>I can:</p><p>• explain terms (e.g. <b>what is De Morgan</b>)<br>• simplify K-maps: <b>Σm(2,3,5,7)</b>, add <b>d(…)</b> for don't cares<br>• check two expressions: <b>A+AB = A</b><br>• build truth tables: <b>truth table A'B+AC</b><br>• convert numbers: <b>45 to hex</b>, <b>0x2D</b>, <b>binary 101101</b><br>• 2's complement: <b>-5 in 8 bits</b><br>• search the notes</p>`))}sugs();setTimeout(()=>q.focus(),50)}}
+btn.onclick=()=>open(true);document.getElementById('bot-x').onclick=()=>{open(false);btn.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false)});
+document.getElementById('bot-f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(v){q.value='';ask(v)}};
+function ask(v){say(esc(v),1);let r;try{r=answer(v)}catch(err){r=null}say(r||fallback(v))}
+
+/* ---- helpers ---- */
+const VN='ABCDE';
+function minimize(n,ones,dcs,pos){const N=1<<n;if(!ones.length)return pos?'1':'0';if(ones.length+dcs.length===N)return pos?'0':'1';
+ const P=primes(n,ones,dcs),ch=[],left=new Set(ones);
+ for(const m of ones){const c=P.filter(p=>covers(p,m));if(c.length===1&&!ch.includes(c[0]))ch.push(c[0])}
+ ch.forEach(p=>ones.forEach(m=>{if(covers(p,m))left.delete(m)}));
+ while(left.size){let best=null,bs=-1;for(const p of P){if(ch.includes(p))continue;const s=[...left].filter(m=>covers(p,m)).length;if(s>bs||(s===bs&&popc(p.mask)>popc(best.mask))){best=p;bs=s}}ch.push(best);[...left].forEach(m=>{if(covers(best,m))left.delete(m)})}
+ const tm=p=>{const L=[];for(let i=0;i<n;i++){const bit=1<<(n-1-i);if(p.mask&bit)continue;const one=!!(p.val&bit);L.push(VN[i]+((pos?!one:one)?'':'′'))}return pos?(L.length>1?'('+L.join(' + ')+')':L[0]||'0'):L.join('')};
+ return {expr:ch.map(tm).join(pos?'':' + '),groups:ch.map(p=>({t:tm(p),cells:[...Array(N).keys()].filter(m=>covers(p,m)&&(pos?true:true)),size:1<<popc(p.mask)}))}}
+const ex=r=>typeof r==='string'?r:r.expr;
+const nums=s=>s.split(/[,\s]+/).filter(Boolean).map(Number);
+function kmapAnswer(n,ones,dcs){const N=1<<n,zeros=[...Array(N).keys()].filter(m=>!ones.includes(m)&&!dcs.includes(m));
+ const s=minimize(n,ones,dcs,false),p=minimize(n,zeros,dcs,true),v=VN.slice(0,n).split('').join(', ');
+ const gl=r=>typeof r==='string'?'':'<p>'+r.groups.map((g,i)=>`${i+1}. ${T('kumpulan','group')} ${g.size} ${T('sel','cells')} {${g.cells.filter(m=>ones.includes(m)||zeros.includes(m)||dcs.includes(m)).join(', ')}} → <b>${g.t}</b>`).join('<br>')+'</p>';
+ return `<h5>F(${v}) = Σm(${ones.join(', ')})${dcs.length?' + d('+dcs.join(', ')+')':''}</h5>
+ <p><b>${T('Minimum SOP (kumpul 1)','Minimum SOP (group 1s)')}:</b><br>F = <b>${ex(s)}</b></p>${gl(s)}
+ <p><b>${T('Minimum POS (kumpul 0)','Minimum POS (group 0s)')}:</b> ΠM(${zeros.join(', ')})<br>F = <b>${ex(p)}</b></p>
+ <p class="small">${T(`${VN[0]} ialah MSB. ${dcs.length?'X hanya dipakai bila ia besarkan kumpulan. ':''}Cuba dalam tutorial K-map untuk lihat kumpulan atas grid.`,`${VN[0]} is the MSB. ${dcs.length?'X is only used when it makes a group bigger. ':''}Try it in the K-map tutorial to see the groups on the grid.`)}</p>
+ <button class="go" data-km="${n}|${ones.join(',')}|${dcs.join(',')}">${T('Buka dalam K-map ↗','Open in K-map ↗')}</button>`}
+function ttFrom(P){const V=[...P.vars].sort(),n=V.length,R=1<<n,ones=[];let rows='';
+ for(let r=0;r<R;r++){const e={};V.forEach((v,k)=>e[v]=(r>>(n-1-k))&1);const y=P.f(e);if(y)ones.push(r);rows+=`<tr><td>${r}</td>${V.map(v=>`<td>${e[v]}</td>`).join('')}<td><b>${y}</b></td></tr>`}
+ return {V,n,ones,html:`<table><tr><th>#</th>${V.map(v=>`<th>${v}</th>`).join('')}<th>F</th></tr>${rows}</table>`}}
+const BASES={2:['binary','binari','bin','base 2','base2','perduaan'],8:['octal','oktal','oct','base 8','base8'],10:['decimal','desimal','perpuluhan','dec','base 10','base10'],16:['hex','hexadecimal','heksadesimal','perenambelasan','base 16','base16']};
+const baseAt=(s,i)=>{let best=null,bi=-1;for(const b in BASES)for(const w of BASES[b]){const k=s.indexOf(w);if(k>=0&&(i<0?true:k<i)&&k>bi){bi=k;best=+b}}return best};
+function convAnswer(v,src,tgt){const n=parseInt(v,src);if(isNaN(n))return null;const D='0123456789ABCDEF';
+ let steps='';if(tgt&&tgt!==10&&src===10){let x=n,rows='';const d=[];if(!x)rows='<tr><td>0 ÷ '+tgt+'</td><td>0</td><td>0</td></tr>';while(x>0){rows+=`<tr><td>${x} ÷ ${tgt}</td><td>${Math.floor(x/tgt)}</td><td><b>${D[x%tgt]}</b></td></tr>`;x=Math.floor(x/tgt)}
+  steps=`<p>${T('Bahagi berulang, baca baki dari bawah ke atas:','Divide repeatedly, read remainders bottom to top:')}</p><table><tr><th>${T('Bahagi','Divide')}</th><th>${T('Hasil','Quot.')}</th><th>${T('Baki','Rem.')}</th></tr>${rows}</table>`}
+ else if(src!==10){const s=v.toUpperCase();steps=`<p>${T('Darab setiap digit dengan nilai kedudukan:','Multiply each digit by its place value:')}<br>${[...s].map((c,i)=>`${D.indexOf(c)}×${src}<sup>${s.length-1-i}</sup>`).join(' + ')} = <b>${n}</b></p>`}
+ const all=`<table><tr><th>${T('Base','Base')}</th><th>${T('Nilai','Value')}</th></tr><tr><td>2</td><td><b>${n.toString(2)}</b></td></tr><tr><td>8</td><td><b>${n.toString(8)}</b></td></tr><tr><td>10</td><td><b>${n}</b></td></tr><tr><td>16</td><td><b>${n.toString(16).toUpperCase()}</b></td></tr></table>`;
+ return `<h5>${v.toUpperCase()}<sub>${src}</sub>${tgt?' → base '+tgt+' = '+n.toString(tgt).toUpperCase()+'<sub>'+tgt+'</sub>':''}</h5>${steps}${all}${src===2||tgt===2?`<p class="small">${T('Hex: kumpul 4 bit dari kanan. Octal: kumpul 3 bit.','Hex: group 4 bits from the right. Octal: group 3 bits.')}</p>`:''}`}
+function twosAnswer(n,w){const lo=-(1<<(w-1)),hi=(1<<(w-1))-1;if(n<lo||n>hi)return `<p>${T(`${w} bit hanya boleh simpan ${lo} hingga +${hi}.`,`${w} bits can only hold ${lo} to +${hi}.`)}</p>`;
+ const b=x=>(x>>>0).toString(2).slice(-w).padStart(w,'0');if(n>=0)return `<h5>+${n} = ${b(n)} (${w} bit)</h5><p>${T('Nombor positif: tulis terus, MSB = 0.','Positive: write it directly, MSB = 0.')}</p>`;
+ const a=b(-n),f=[...a].map(c=>c==='1'?'0':'1').join('');
+ return `<h5>${n} = <b>${b(n)}</b> (${w} bit)</h5><p>1. +${-n} = ${a}<br>2. ${T('Flip semua bit','Flip all bits')} → ${f}<br>3. ${T('Tambah 1','Add 1')} → <b>${b(n)}</b></p><p class="small">${T('Semak: MSB bernilai','Check: MSB is worth')} −${1<<(w-1)}. ${T('Julat','Range')} ${lo} … +${hi}.</p>`}
+
+/* ---- note index ---- */
+let IDX=null;
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9′'+ ]/g,' ');
+const STOP=new Set('apa itu dan atau yang ke di dalam the a an is what how to of in on for cara macam mana nak boleh saya tak ini ada dengan untuk explain terangkan tolong please'.split(' '));
+function buildIdx(){IDX=[...document.querySelectorAll('article.note,section.tut,.gl-item')].map(el=>{const h=el.querySelector('h1,h3,h4');const t=el.textContent;
+ return {el,title:(h?h.textContent:'').trim(),text:norm(t),raw:t.replace(/\s+/g,' ')}})}
+function search(v){if(!IDX)buildIdx();const w=norm(v).split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));if(!w.length)return[];
+ return IDX.map(d=>{let s=0;for(const x of w){const c=d.text.split(x).length-1;if(c)s+=Math.min(c,6)+(norm(d.title).includes(x)?8:0)}return{d,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3)}
+const snip=(raw,v)=>{const w=norm(v).split(/\s+/).filter(x=>x.length>2&&!STOP.has(x));const L=raw.toLowerCase();let i=-1;for(const x of w){i=L.indexOf(x);if(i>=0)break}i=Math.max(0,i-60);return (i?'…':'')+raw.slice(i,i+130)+'…'};
+
+/* ---- main router ---- */
+function answer(raw){const v=raw.trim(),lo=v.toLowerCase();
+ // K-map Σm / ΠM
+ const mm=v.match(/(?:Σ|sum|sigma|\bm\b)?\s*m\s*\(([\d,\s]+)\)/i),MM=v.match(/(?:Π|pi|prod)\s*M\s*\(([\d,\s]+)\)/i),dd=v.match(/\bd\s*\(([\d,\s]+)\)/i);
+ if(mm||MM){const dcs=dd?nums(dd[1]):[];let ones=mm?nums(mm[1]):null;const zs=MM?nums(MM[1]):null;
+  const all=[...(ones||zs),...dcs],mx=Math.max(...all);const fv=v.match(/F\s*\(([A-Za-z,\s]+)\)/);let n=fv?fv[1].split(',').length:(mx<4?2:mx<8?3:mx<16?4:5);if(n<2)n=2;if(n>5)return T('Maksimum 5 variable.','Maximum 5 variables.');
+  if(mx>=1<<n)return T(`Index ${mx} terlalu besar untuk ${n} variable.`,`Index ${mx} is too big for ${n} variables.`);
+  if(!ones)ones=[...Array(1<<n).keys()].filter(m=>!zs.includes(m)&&!dcs.includes(m));
+  return kmapAnswer(n,[...new Set(ones)].sort((a,b)=>a-b),[...new Set(dcs)].sort((a,b)=>a-b))}
+ // two's complement
+ const tw=v.match(/(-\d+)\s*(?:dalam|in|guna|using)?\s*(\d+)?\s*-?\s*bit/i)||(/(2'?s|two'?s|complement)/i.test(v)&&v.match(/(-?\d+)/));
+ if(tw&&/-\d|complement|2's|two's/i.test(v)){const n=+tw[1],w=+(tw[2]||(/(\d+)\s*-?\s*bit/i.exec(v)||[])[1]||8);return twosAnswer(n,[4,8,16].includes(w)?w:8)}
+ // number conversion
+ const tok=v.match(/\b0x[0-9a-f]+\b|\b0b[01]+\b|\b0o[0-7]+\b|\b[0-9a-f]*\d[0-9a-f]*\b/i);
+ const convWords=/(binary|binari|bin|octal|oktal|hex|heksa|decimal|desimal|perpuluhan|base\s?\d+|tukar|convert|ke |to )/i;
+ if(tok&&(convWords.test(lo)||/^0[xbo]/i.test(tok[0]))&&!/[A-Z]'|\+/.test(v)){let t=tok[0],src=0;
+  if(/^0x/i.test(t)){src=16;t=t.slice(2)}else if(/^0b/i.test(t)){src=2;t=t.slice(2)}else if(/^0o/i.test(t)){src=8;t=t.slice(2)}
+  const ti=lo.indexOf(t.toLowerCase()),pre=lo.slice(0,ti).replace(/\b(dari|from|nombor|number|tukar|convert)\b/g,'').trim(),post=lo.slice(ti+t.length).trim();
+  const bw=x=>{for(const b in BASES)if(BASES[b].some(w=>x===w||x.startsWith(w+' ')||x.endsWith(' '+w)))return +b;return 0};
+  if(!src){const pw=pre.split(/\s+/).slice(-2).join(' ');if(pw&&!/\b(ke|to|into)\b/.test(pw))src=bw(pw)||bw(pre.split(/\s+/).pop()||'')}
+  if(!src){const nx=post.split(/\s+/).slice(0,1).join('');src=bw(nx)}
+  const km=lo.match(/(?:ke|to|into|dalam|in)\s+(binary|binari|bin|octal|oktal|oct|hex\w*|heksa\w*|decimal|desimal|perpuluhan|dec|base\s?(2|8|10|16))/);
+  let tgt=null;if(km){for(const b in BASES)if(BASES[b].some(w=>km[1].startsWith(w.split(' ')[0])&&(!km[2]||+km[2]===+b)))tgt=+b;if(km[2])tgt=+km[2]}
+  if(!src)src=/[a-f]/i.test(t)?16:(/^[01]{4,}$/.test(t)&&tgt&&tgt!==2?2:10);
+  if(tgt===src)tgt=null;
+  const ok={2:/^[01]+$/,8:/^[0-7]+$/,10:/^\d+$/,16:/^[0-9a-f]+$/i}[src].test(t);if(ok)return convAnswer(t,src,tgt)}
+ // expressions
+ const exprLike=s=>/[A-Za-z]/.test(s)&&/^[A-Za-z01()'′’+·*.!~¬\s]+$/.test(s)&&(/[+'′’()]/.test(s)||/[A-Z]{2}/.test(s));
+ let body=v.replace(/^(truth table|jadual kebenaran|ringkaskan|simplify|minimize|minimise|semak|check|adakah|is|nilai|evaluate)\s*:?\s*/i,'').replace(/\?$/,'');
+ const sides=body.split(/=/).map(s=>s.trim()).filter(Boolean);
+ if(sides.length>=2&&/^[A-Z]$/.test(sides[0])&&sides.length===2){sides.shift()}
+ const lit=x=>/^[A-Za-z01]$/.test(x);
+ if(sides.length===2&&(exprLike(sides[0])||lit(sides[0]))&&(exprLike(sides[1])||lit(sides[1]))&&(exprLike(sides[0])||exprLike(sides[1]))){const A=parseB(sides[0]),B=parseB(sides[1]);const V=[...new Set([...A.vars,...B.vars])].sort(),n=V.length,bad=[];
+  for(let r=0;r<1<<n;r++){const e={};V.forEach((x,k)=>e[x]=(r>>(n-1-k))&1);if(A.f(e)!==B.f(e))bad.push(r)}
+  return bad.length?`<h5>✗ ${T('Tidak sama','Not equal')}</h5><p>${esc(sides[0])} ≠ ${esc(sides[1])}<br>${T('Beza pada baris','Differs on row')} ${bad.join(', ')} (${V.join('')} = ${bad.slice(0,3).map(r=>r.toString(2).padStart(n,'0')).join(', ')})</p><p class="small">${T('Satu baris berbeza sudah cukup untuk buktikan tak sama.','One differing row is enough to prove they are not equal.')}</p>`
+   :`<h5>✓ Equivalent</h5><p>${esc(sides[0])} = ${esc(sides[1])}<br>${T(`Sama pada semua ${1<<n} baris (${n} variable).`,`Equal on all ${1<<n} rows (${n} variables).`)}</p><button class="go" data-eq="${esc(sides[0])}|${esc(sides[1])}">${T('Lihat truth table dalam tutorial ↗','See the truth table in the tutorial ↗')}</button>`}
+ if(sides.length===1&&exprLike(sides[0])&&(/truth|jadual|ringkas|simplif|minim|nilai|evaluat/i.test(v)||/['′+]/.test(sides[0]))){const P=parseB(sides[0]);if(P.vars.size>5)return T('Maksimum 5 variable.','Maximum 5 variables.');
+  const t=ttFrom(P);const V=t.V;const sv=VN.slice(0,t.n);
+  let simp='';if(t.n>=1){const r=minimize(t.n,t.ones,[],false);simp=`<p>Σm(${t.ones.join(', ')})<br>${T('Minimum SOP','Minimum SOP')}: <b>${ex(r).replace(/[A-E]/g,c=>V[sv.indexOf(c)]||c)}</b></p>`}
+  return `<h5>F = ${esc(sides[0])}</h5>${t.html}${simp}`}
+ // glossary
+ const hits=[];for(const [a,k] of entries){const re=new RegExp('(^|[^a-z0-9])'+a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])');if(re.test(lo)&&!hits.includes(k))hits.push(k);if(hits.length>=2)break}
+ let out='';
+ if(hits.length){out=hits.map(k=>{const g=GL[k],d=g[lang];return `<h5>${esc(g.n)}</h5><p>${esc(d[0])}</p><p class="small"><b>${T('Asal:','Origin:')}</b> ${esc(d[1])}<br><b>${T('Guna:','Use:')}</b> ${esc(d[2])}</p>`}).join('<div class="hit"></div>')}
+ const sr=search(v).filter(x=>!x.d.el.classList.contains('gl-item'));
+ if(sr.length){IDXREF=sr.map(x=>x.d.el);out+=`<div class="hit"><b>${T('Dalam nota:','In the notes:')}</b>`+sr.map((x,i)=>`<p>${esc(x.d.title)}<br><span class="small muted">${esc(snip(x.d.raw,v))}</span><br><button class="go" data-hit="${i}">${T('Pergi ke sini ↗','Go here ↗')}</button></p>`).join('')+'</div>'}
+ return out||null}
+let IDXREF=[];
+function fallback(v){return T(`<p>Maaf, saya belum faham soalan itu. Saya bukan AI penuh: saya jawab guna nota, kamus dan kalkulator dalam web ini.</p><p>Cuba tulis kata kunci (contoh <b>flip-flop</b>, <b>De Morgan</b>), atau format seperti <b>Σm(1,3,5)</b>, <b>A+AB = A</b>, <b>25 ke hex</b>.</p>`,`<p>Sorry, I don't understand that yet. I'm not a full AI: I answer from the notes, glossary and calculators on this site.</p><p>Try a keyword (e.g. <b>flip-flop</b>, <b>De Morgan</b>) or a format like <b>Σm(1,3,5)</b>, <b>A+AB = A</b>, <b>25 to hex</b>.</p>`)}
+log.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
+ if(b.dataset.hit){const el=IDXREF[+b.dataset.hit];if(el){if(innerWidth<600)open(false);el.scrollIntoView({block:'start'})}}
+ if(b.dataset.km){const [n,o,d]=b.dataset.km.split('|');kmN=+n;syncSeg('#km-n',kmN);kv=Array(1<<kmN).fill(0);nums(o).forEach(m=>kv[m]=1);if(d)nums(d).forEach(m=>kv[m]='X');kgroups=[];drawKM();document.getElementById('km-solve').click();if(innerWidth<600)open(false);document.getElementById('t-kmap').scrollIntoView()}
+ if(b.dataset.eq){const [a,c]=b.dataset.eq.split('|');const ta=document.createElement('textarea');ta.innerHTML=a;document.getElementById('eq-a').value=ta.value;ta.innerHTML=c;document.getElementById('eq-b').value=ta.value;drawEQ();if(innerWidth<600)open(false);document.getElementById('t-eq').scrollIntoView()}});
+window.__botLang=()=>{if(box.classList.contains('open'))sugs()};
+}
+
 setFs(store.get('jst-fs')||'1');
 setLang(lang);
 }
