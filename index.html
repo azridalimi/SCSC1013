@@ -44,6 +44,20 @@ figcaption{font-size:14px;margin-top:6px}
 details.ans{border:2px dashed var(--ac)}
 details.ans summary{font-size:22px;padding:18px 24px}
 .ansin{padding:0 24px 24px;display:flex;flex-direction:column;gap:24px}
+.vids{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.vids h3{margin:0 0 12px;font-size:20px;font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.vid{margin:0}.vid figcaption{font-size:14px;margin-top:8px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--ink);cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--ac)}
+.play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.yt:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.sql{margin:16px 0 8px;font-size:14px}
+.sqs{display:flex;flex-wrap:wrap;gap:8px}
+.sq{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--ac);border-radius:999px;color:var(--ac);text-decoration:none;font-size:14px;font-weight:400}
+.sq:hover{background:var(--ac);color:#fff}
 footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 @media(max-width:900px){.pg{zoom:.7}}
 @media(max-width:600px){
@@ -83,6 +97,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Bit → Keputusan → Simpan → Kira</span><span style="font-size: 19px; line-height: 1.5">Bit tangkap dunia sebenar, gate buat keputusan, code dan math proses nombor, block jadi alat, memory ingat, counter kira sendiri.</span></div>
 </div></article>
+
 </section>
 <section id="gates" class="sec">
 <article class="pg" id="p01"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -128,6 +143,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Define 0/1 dulu, tunjuk SOP penuh sebelum ringkas, sebut hukum Boolean yang digunakan, dan semak satu row (A=1, D=1, W=0 → Z=1).</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><div class=vgrid><figure class="vid"><button class="yt" data-id="gI-qXk7XojA" aria-label="Main video Boolean Logic &amp; Logic Gates"><img loading="lazy" src="https://i.ytimg.com/vi/gI-qXk7XojA/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Boolean Logic &amp; Logic Gates</b><br>Crash Course Computer Science #3</figcaption></figure></div><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=logic+gates+truth+table+tutorial" target="_blank" rel="noopener">logic gates truth table tutorial</a><a class="sq" href="https://www.youtube.com/results?search_query=NAND+NOR+universal+gates" target="_blank" rel="noopener">NAND NOR universal gates</a><a class="sq" href="https://www.youtube.com/results?search_query=logic+gate+timing+diagram" target="_blank" rel="noopener">logic gate timing diagram</a></div></div>
 </section>
 <section id="codes" class="sec">
 <article class="pg" id="p04"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -162,6 +178,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Tunjuk jadual bahagi/darab, tulis subscript base pada SETIAP jawapan, dan semak balik: 32+8+4+1 + 0.25+0.125 = 45.375 ✓.</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=decimal+to+binary+octal+hexadecimal+conversion" target="_blank" rel="noopener">decimal to binary octal hexadecimal conversion</a><a class="sq" href="https://www.youtube.com/results?search_query=decimal+fraction+to+binary+conversion" target="_blank" rel="noopener">decimal fraction to binary conversion</a><a class="sq" href="https://www.youtube.com/results?search_query=BCD+code+explained" target="_blank" rel="noopener">BCD code explained</a><a class="sq" href="https://www.youtube.com/results?search_query=Gray+code+explained" target="_blank" rel="noopener">Gray code explained</a></div></div>
 </section>
 <section id="math" class="sec">
 <article class="pg" id="p06"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -207,6 +224,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Ikut D-C-R-I: declare 8-bit signed, kira dalam binary, rekod C, kemudian tafsir C dan V secara berasingan dengan sebab.</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><div class=vgrid><figure class="vid"><button class="yt" data-id="1I5ZMmrOfnA" aria-label="Main video How Computers Calculate: the ALU"><img loading="lazy" src="https://i.ytimg.com/vi/1I5ZMmrOfnA/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>How Computers Calculate: the ALU</b><br>Crash Course Computer Science #5</figcaption></figure></div><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=two%27s+complement+explained" target="_blank" rel="noopener">two's complement explained</a><a class="sq" href="https://www.youtube.com/results?search_query=carry+vs+overflow+two%27s+complement" target="_blank" rel="noopener">carry vs overflow two's complement</a><a class="sq" href="https://www.youtube.com/results?search_query=binary+subtraction+using+2%27s+complement" target="_blank" rel="noopener">binary subtraction using 2's complement</a></div></div>
 </section>
 <section id="blocks" class="sec">
 <article class="pg" id="p09"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -284,6 +302,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Tunjuk jadual pecahan ikut select, label setiap input data dengan jelas, dan lukis MUX dengan S₁ = A (MSB). Tukar susunan select = jawapan salah.</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=karnaugh+map+3+variable+4+variable" target="_blank" rel="noopener">karnaugh map 3 variable 4 variable</a><a class="sq" href="https://www.youtube.com/results?search_query=bubble+pushing+De+Morgan+NAND+NOR" target="_blank" rel="noopener">bubble pushing De Morgan NAND NOR</a><a class="sq" href="https://www.youtube.com/results?search_query=half+adder+full+adder+explained" target="_blank" rel="noopener">half adder full adder explained</a><a class="sq" href="https://www.youtube.com/results?search_query=decoder+encoder+priority+encoder" target="_blank" rel="noopener">decoder encoder priority encoder</a><a class="sq" href="https://www.youtube.com/results?search_query=multiplexer+demultiplexer+explained" target="_blank" rel="noopener">multiplexer demultiplexer explained</a><a class="sq" href="https://www.youtube.com/results?search_query=parity+generator+checker" target="_blank" rel="noopener">parity generator checker</a></div></div>
 </section>
 <section id="memory" class="sec">
 <article class="pg" id="p14"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -318,6 +337,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Tulis Q awal, tanda setiap edge pada waveform, nama tindakan (Hold/Reset/Set/Toggle) setiap edge, dan tunjuk reset async di tengah, bukan pada edge.</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><div class=vgrid><figure class="vid"><button class="yt" data-id="KM0DdEaY5sY" aria-label="Main video SR latch"><img loading="lazy" src="https://i.ytimg.com/vi/KM0DdEaY5sY/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>SR latch</b><br>Ben Eater</figcaption></figure><figure class="vid"><button class="yt" data-id="peCh_859q7Q" aria-label="Main video D latch"><img loading="lazy" src="https://i.ytimg.com/vi/peCh_859q7Q/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>D latch</b><br>Ben Eater</figcaption></figure><figure class="vid"><button class="yt" data-id="F1OC5e7Tn_o" aria-label="Main video JK flip-flop"><img loading="lazy" src="https://i.ytimg.com/vi/F1OC5e7Tn_o/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>JK flip-flop</b><br>Ben Eater</figcaption></figure><figure class="vid"><button class="yt" data-id="fpnE6UAfbtU" aria-label="Main video Registers and RAM"><img loading="lazy" src="https://i.ytimg.com/vi/fpnE6UAfbtU/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>Registers and RAM</b><br>Crash Course Computer Science #6</figcaption></figure></div><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=flip+flop+timing+diagram" target="_blank" rel="noopener">flip flop timing diagram</a><a class="sq" href="https://www.youtube.com/results?search_query=asynchronous+preset+clear+flip+flop" target="_blank" rel="noopener">asynchronous preset clear flip flop</a></div></div>
 </section>
 <section id="counters" class="sec">
 <article class="pg" id="p16"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -384,6 +404,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Kenapa dapat full marks</span><span style="font-size: 19px; line-height: 1.5">Bina next-state table lengkap, tunjuk excitation untuk SETIAP FF, guna X (don't care) dalam K-map, dan semak sekurang-kurangnya satu transition.</span></div>
 </div></details></div></article>
+<div class="vids"><h3>Video tutorial</h3><div class=vgrid><figure class="vid"><button class="yt" data-id="S28QFe7EdNI" aria-label="Main video How Flip-Flops Work + ripple counter"><img loading="lazy" src="https://i.ytimg.com/vi/S28QFe7EdNI/hqdefault.jpg" alt=""><span class="play" aria-hidden="true"></span></button><figcaption><b>How Flip-Flops Work + ripple counter</b><br>element14 DC to Daylight</figcaption></figure></div><p class="sql">Cari lagi di YouTube:</p><div class="sqs"><a class="sq" href="https://www.youtube.com/results?search_query=mod+10+asynchronous+counter" target="_blank" rel="noopener">mod 10 asynchronous counter</a><a class="sq" href="https://www.youtube.com/results?search_query=synchronous+counter+design+JK+flip+flop+excitation+table" target="_blank" rel="noopener">synchronous counter design JK flip flop excitation table</a><a class="sq" href="https://www.youtube.com/results?search_query=counter+unused+states+lockout" target="_blank" rel="noopener">counter unused states lockout</a></div></div>
 </section>
 <section id="cheat" class="sec">
 <article class="pg" id="p20"><div class="in" style="font-family: 'Lexend', sans-serif; font-weight: 300; color: #16181D; display: flex; flex-direction: column; gap: 32px">
@@ -397,6 +418,7 @@ footer{text-align:center;font-size:14px;padding:32px 16px 48px}
 
 <div style="border: 2px solid #2457C5; border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; letter-spacing: 3px; color: #2457C5; font-weight: 400">TERM INGAT</span><span style="font-size: 28px; font-weight: 700; color: #2457C5">Budak Genius Cuba Main Blok, Memori Cemerlang</span><span style="font-size: 19px; line-height: 1.5">Binary → Gates → Codes → Math → Blocks → Memory → Counters</span></div>
 </div></article>
+
 </section>
 </main>
 <footer>Nota ulang kaji SCSC1013 Computer System &amp; Organisation · disusun oleh Muhammad Azri. Slide asal milik pensyarah kursus.</footer>
@@ -407,6 +429,7 @@ const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const nav=document.querySelector('nav');let cur='';
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting||e.target.id===cur)continue;cur=e.target.id;
 for(const a of links){const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on)nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}}},{rootMargin:'-40% 0px -55% 0px'});
+document.addEventListener('click',e=>{const b=e.target.closest('.yt');if(!b||b.querySelector('iframe'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceChildren(f)});
 secs.forEach(s=>s&&io.observe(s));
 }
 </script>
