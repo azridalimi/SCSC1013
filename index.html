@@ -16,7 +16,7 @@
    LAYOUT: header melekat dengan tab module, satu lajur kad */
 :root{color-scheme:light;--ink:#16181D;--ac:#2457C5;--ac2:#E8EEFB;--line:#16181D1c;--bg:#F5F6F8;--fs:1;--z:.78}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:132px;font-size:calc(16px*var(--fs))}
+html{scroll-padding-top:172px;font-size:calc(16px*var(--fs))}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 1rem/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
 b,strong{font-weight:700}
 h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
@@ -181,12 +181,30 @@ details.ans summary{font-size:22px;padding:18px 24px}
 #totop.show{opacity:1;pointer-events:auto}
 footer{text-align:center;font-size:14px;padding:32px 16px 56px;display:flex;flex-direction:column;align-items:center;gap:10px}
 footer img{width:34px}
+
+.exam{background:var(--ac);color:#fff;font-size:14px}
+.exam .in{max-width:1100px;margin:0 auto;padding:6px max(3vw,14px);display:flex;align-items:center;gap:10px;min-height:40px}
+.exam a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.exam a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam .cd{font-weight:700;font-variant-numeric:tabular-nums;background:#ffffff26;border-radius:999px;padding:2px 10px;flex:none}
+.exam button{flex:none;border:0;background:transparent;color:#fff;font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.exam button:hover{background:#ffffff26}
+.exam.live{background:var(--ink)}
+.excard{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:2px solid var(--ac)}
+.excard h2{font-size:clamp(22px,3vw,30px);margin:6px 0 10px}
+.excard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.excard dt{color:#16181Dab}.excard dd{margin:0;font-weight:600}
+.cdbox{display:flex;gap:8px}
+.cdbox div{background:var(--ink);color:#fff;border-radius:16px;min-width:74px;padding:12px 8px;text-align:center}
+.cdbox b{display:block;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+.cdbox small{font-size:12px;color:#ffffffb3}
+@media(max-width:720px){.excard{grid-template-columns:1fr}.cdbox div{min-width:0;flex:1}.cdbox b{font-size:26px}}
 @media(max-width:900px){:root{--z:.7}.hero{grid-template-columns:1fr}.km-grid,.sop-grid{grid-template-columns:1fr}.ino span{display:none}}
 @media(max-width:720px){
  .bar{flex-wrap:wrap;gap:8px}
  nav.mods{order:3;flex-basis:100%;justify-content:flex-start}
  .tools{margin-left:auto}
- html{scroll-padding-top:150px}
+ html{scroll-padding-top:190px}
  .panel{top:56px}
 }
 @media(max-width:600px){
@@ -251,9 +269,13 @@ footer img{width:34px}
 <p class="muted small" style="margin:0"><span class="ms">Tetapan disimpan dalam pelayar anda.</span><span class="en">Settings are saved in your browser.</span></p>
 </div>
 </div>
+<div class="exam" id="exam-s" hidden><div class="in"><a href="#exam"><span aria-hidden="true">⏰</span><span id="exam-t"></span><b class="cd" id="exam-cd"></b></a><button id="exam-x" aria-label="Sembunyi / Hide">×</button></div></div>
 </header>
 <main>
-<section class="hero" id="mula"><div class="hero-t"><h1><span class="ms">Belajar digital logic, satu langkah pada satu masa</span><span class="en">Learn digital logic, one step at a time</span></h1>
+<section class="card excard" id="exam"><div><span class="badge dark"><span class="ms">Peringatan</span><span class="en">Reminder</span> · Section 03</span><h2>TEST 1 · SCSC1013</h2>
+<dl><dt><span class="ms">Tarikh</span><span class="en">Date</span></dt><dd><span class="ms">Khamis, 10 Disember 2026</span><span class="en">Thursday, 10 December 2026</span></dd><dt><span class="ms">Masa</span><span class="en">Time</span></dt><dd><span class="ms">11:00 pagi – 1:00 petang (2 jam)</span><span class="en">11:00 am – 1:00 pm (2 hours)</span></dd><dt><span class="ms">Tempat</span><span class="en">Venue</span></dt><dd>N24, Dewan Kuliah 8</dd><dt><span class="ms">Skop</span><span class="en">Scope</span></dt><dd><span class="ms">Modul 1 hingga Modul 4 Part 2</span><span class="en">Module 1 to Module 4 Part 2</span></dd></dl>
+<div class="btns" style="margin-top:14px"><a class="btn" id="exam-ics" download="SCSC1013-Test1.ics"><span class="ms">Tambah ke kalendar</span><span class="en">Add to calendar</span></a><a class="btn ghost" href="#m1"><span class="ms">Mula ulang kaji</span><span class="en">Start revising</span></a></div></div>
+<div class="cdbox" id="exam-box" aria-live="off"></div></section><section class="hero" id="mula"><div class="hero-t"><h1><span class="ms">Belajar digital logic, satu langkah pada satu masa</span><span class="en">Learn digital logic, one step at a time</span></h1>
 <p><span class="ms">Nota SCSC1013 Computer System &amp; Organisation yang disusun ikut module, dengan tutorial interaktif, video dan soalan latihan gaya full marks.</span><span class="en">SCSC1013 Computer System &amp; Organisation notes arranged by module, with interactive tutorials, videos and full-marks practice questions.</span></p>
 <div class="btns"><a class="btn" href="#kosong"><span class="ms">Mula dari kosong</span><span class="en">Start from zero</span></a><a class="btn ghost" href="#m1">Module 1 →</a></div></div>
 <div class="hero-m"><a href="#m1"><b>Module 1</b><span class="ms">Bit, gate, data &amp; aritmetik</span><span class="en">Bits, gates, data &amp; arithmetic</span></a><a href="#m2"><b>Module 2</b><span class="ms">Boolean algebra &amp; K-map</span><span class="en">Boolean algebra &amp; K-maps</span></a><a href="#m3"><b>Module 3</b><span class="ms">Combinational logic</span><span class="en">Combinational logic</span></a><a href="#m4"><b>Module 4</b><span class="ms">Sequential logic &amp; counter</span><span class="en">Sequential logic &amp; counters</span></a></div></section>
@@ -785,7 +807,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.yt');if(!b||b.q
 /* ---------- nav spy + to top ---------- */
 const navA=[...document.querySelectorAll('nav.mods a')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.dataset.mod;navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});
-const mods=['mula','m1','m2','m3','m4','kamus'];var cur;
+const mods=['mula','m1','m2','m3','m4','kamus'];var cur='mula';
 document.querySelectorAll('main>*').forEach(el=>{if(el.id&&mods.includes(el.id))cur=el.id;if(typeof cur!=='undefined'){el.dataset.mod=cur;io.observe(el)}});
 const tt=document.getElementById('totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>900),{passive:true});tt.onclick=()=>scrollTo(0,0);
 
@@ -937,7 +959,7 @@ function drawEQ(){const a=document.getElementById('eq-a').value,b=document.getEl
 ['eq-a','eq-b'].forEach(id=>document.getElementById(id).addEventListener('input',drawEQ));
 document.querySelectorAll('#eq-pre button').forEach(b=>b.onclick=()=>{document.getElementById('eq-a').value=b.dataset.a;document.getElementById('eq-b').value=b.dataset.b;drawEQ()});
 
-function rerender(){drawEQ();drawTree();drawTT();drawSOP();drawKM();drawCV();drawTW();if(kgroups.length)document.getElementById('km-solve').click();if(popK&&popAt)showPop(popK,popAt);if(window.__botLang)__botLang()}
+function rerender(){drawEQ();drawTree();drawTT();drawSOP();drawKM();drawCV();drawTW();if(kgroups.length)document.getElementById('km-solve').click();if(popK&&popAt)showPop(popK,popAt);if(window.__botLang)__botLang();if(window.rerenderHook)rerenderHook()}
 /* ---------- study bot (runs in the browser, no server) ---------- */
 {
 const log=document.getElementById('bot-log'),box=document.getElementById('bot'),btn=document.getElementById('bot-b'),q=document.getElementById('bot-q');
@@ -1052,6 +1074,27 @@ log.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
 window.__botLang=()=>{if(box.classList.contains('open'))sugs()};
 }
 
+
+/* ---------- test countdown ---------- */
+{
+const EX={id:'t1-s03',start:new Date('2026-12-10T11:00:00+08:00'),end:new Date('2026-12-10T13:00:00+08:00')};
+const strip=document.getElementById('exam-s'),card=document.getElementById('exam');
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const now=new Date(),ms=EX.start-now;
+ if(now>=EX.end){strip.hidden=true;if(card)card.hidden=true;return false}
+ const live=now>=EX.start;strip.classList.toggle('live',live);
+ if(!store.get('exam-x-'+EX.id)||live)strip.hidden=false;
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+ document.getElementById('exam-t').textContent=live?T('TEST 1 sedang berlangsung · N24, Dewan Kuliah 8','TEST 1 in progress · N24, Dewan Kuliah 8'):T('TEST 1 · Khamis 10 Dis, 11:00 pagi · N24 DK8','TEST 1 · Thu 10 Dec, 11:00 am · N24 DK8');
+ document.getElementById('exam-cd').textContent=live?T('Tamat 1:00 ptg','Ends 1:00 pm'):(d>0?T(`${d} hari ${h} jam`,`${d}d ${h}h ${pad(m)}m`):T(`${h} jam ${pad(m)} min`,`${h}h ${pad(m)}m ${pad(s)}s`));
+ const box=document.getElementById('exam-box');if(box){box.innerHTML=live?`<div style="min-width:220px"><b>${T('Sedang','Now')}</b><small>${T('Semoga berjaya!','Good luck!')}</small></div>`:[[d,T('hari','days')],[h,T('jam','hours')],[m,T('minit','mins')],[s,T('saat','secs')]].map(([v,l])=>`<div><b>${pad(v)}</b><small>${l}</small></div>`).join('')}
+ return true}
+if(tick()){setInterval(tick,1000)}
+document.getElementById('exam-x').onclick=()=>{store.set('exam-x-'+EX.id,'1');strip.hidden=true};
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jomstudytch//EN','BEGIN:VEVENT','UID:t1-s03-scsc1013@jomstudytch','DTSTAMP:20261201T000000Z','DTSTART:20261210T030000Z','DTEND:20261210T050000Z','SUMMARY:SCSC1013 TEST 1 (Section 03)','LOCATION:N24\\, Dewan Kuliah 8','DESCRIPTION:Modul 1 hingga Modul 4 Part 2','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:TEST 1 esok','END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:TEST 1 dalam 1 jam','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const cal=document.getElementById('exam-ics');if(cal)cal.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+const _rr=window.rerenderHook;window.rerenderHook=()=>{tick();if(_rr)_rr()};
+}
 setFs(store.get('jst-fs')||'1');
 setLang(lang);
 }
