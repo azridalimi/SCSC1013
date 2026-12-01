@@ -1,4 +1,5 @@
-# SCSC1013 · Nota Padat HOTS
+# jomstudytch · SCSC1013
+
 
 Website ulang kaji untuk **SCSC1013 Computer System & Organisation** (UTM).
 
